@@ -1,21 +1,86 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f5f2;
+  --foreground: #0c0f14;
+  --card: #ffffff;
+  --card-foreground: #0c0f14;
+  --muted: #f0eee9;
+  --muted-foreground: #5c6270;
+  --border: #e5e0d7;
+  --accent: #f2d9a7;
+  --accent-foreground: #1a1408;
+  --primary: #0f1f2e;
+  --primary-foreground: #f7f6f3;
+  --ring: #c6a86c;
+  --shadow: rgba(12, 15, 20, 0.12);
+  --radius: 16px;
+  --grid: rgba(12, 15, 20, 0.06);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+  --radius-lg: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+
+.dark {
+  --background: #0b0d12;
+  --foreground: #f6f6f2;
+  --card: #11141b;
+  --card-foreground: #f6f6f2;
+  --muted: #151926;
+  --muted-foreground: #8b94a9;
+  --border: #202638;
+  --accent: #2a2115;
+  --accent-foreground: #f4d18e;
+  --primary: #f2d9a7;
+  --primary-foreground: #1b1b18;
+  --ring: #f2d9a7;
+  --shadow: rgba(6, 10, 20, 0.65);
+  --grid: rgba(246, 246, 242, 0.08);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .glow-ring {
+    box-shadow: 0 0 0 1px var(--ring), 0 8px 24px rgba(0, 0, 0, 0.12);
   }
 }
 
