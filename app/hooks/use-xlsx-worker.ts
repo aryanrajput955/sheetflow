@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef } from "react";
+import * as XLSX from "xlsx";
 import type { SheetData } from "../lib/types";
 
 type WorkerPayload =

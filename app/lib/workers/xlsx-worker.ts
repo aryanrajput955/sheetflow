@@ -36,7 +36,15 @@ type WorkerResponse =
 
 let workbook: XLSX.WorkBook | null = null;
 
-const ctx: DedicatedWorkerGlobalScope = self as DedicatedWorkerGlobalScope;
+type WorkerContext = {
+  addEventListener: (
+    type: "message",
+    listener: (event: MessageEvent<WorkerRequest>) => void
+  ) => void;
+  postMessage: (message: WorkerResponse) => void;
+};
+
+const ctx = self as unknown as WorkerContext;
 
 ctx.addEventListener("message", (event: MessageEvent<WorkerRequest>) => {
   try {

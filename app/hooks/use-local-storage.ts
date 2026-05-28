@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type SetStateAction } from "react";
 
 export function useLocalStorage<T>(key: string, initialValue: T) {
   const [value, setValue] = useState<T>(initialValue);
@@ -20,11 +20,14 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
   }, [key]);
 
   const updateValue = useCallback(
-    (next: T) => {
-      setValue(next);
-      if (typeof window !== "undefined") {
-        window.localStorage.setItem(key, JSON.stringify(next));
-      }
+    (next: SetStateAction<T>) => {
+      setValue((prev) => {
+        const resolved = typeof next === "function" ? (next as (prev: T) => T)(prev) : next;
+        if (typeof window !== "undefined") {
+          window.localStorage.setItem(key, JSON.stringify(resolved));
+        }
+        return resolved;
+      });
     },
     [key]
   );
